@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>BordeBâcle Kitchen — Mon carnet de recettes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil BordeBâcle Kitchen">
+      <span class="brand-mark">B</span><span>BordeBâcle Kitchen</span>
+    </a>
+    <button class="primary-button" id="addRecipeButton"><span>＋</span> Ajouter une recette</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MON CARNET DE CUISINE</p>
+      <h1>Des recettes à garder,<br><em>et à refaire.</em></h1>
+      <p class="hero-copy">Tous vos plats préférés, bien rangés et toujours à portée de main.</p>
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Rechercher une recette, un ingrédient…" aria-label="Rechercher">
+        <kbd>⌘ K</kbd>
+      </div>
+    </section>
+
+    <section class="content" aria-labelledby="recipesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LA COLLECTION</p>
+          <h2 id="recipesTitle">Mes recettes <span id="recipeCount"></span></h2>
+        </div>
+        <div class="view-switcher" aria-label="Affichage">
+          <button class="active" aria-label="Vue en grille">▦</button><button aria-label="Vue en liste">☷</button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>🥄</span><h3>Aucune recette ici</h3><p>Essayez une autre recherche ou ajoutez votre première recette.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recipeDialog">
+    <form id="recipeForm" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">VOTRE CARNET</p><h2 id="dialogTitle">Nouvelle recette</h2></div>
+        <button type="button" class="icon-button" id="closeDialog" aria-label="Fermer">×</button>
+      </div>
+      <input type="hidden" id="recipeId">
+      <div class="form-grid">
+        <label class="full">Nom de la recette<input id="title" required placeholder="Ex. Tarte aux pommes"></label>
+        <label>Catégorie<select id="category"></select></label>
+        <label>Temps (minutes)<input id="time" type="number" min="1" required value="30"></label>
+        <label>Portions<input id="servings" type="number" min="1" required value="4"></label>
+        <label>Difficulté<select id="difficulty"><option>Facile</option><option>Moyen</option><option>Avancé</option></select></label>
+        <label class="tag-toggle"><input id="signature" type="checkbox"> ⭐ Incontournable BordeBâcle</label>
+        <label class="full">Image (adresse URL)<input id="image" type="url" placeholder="https://…"></label>
+        <label class="full">Ingrédients <small>Un par ligne</small><textarea id="ingredients" rows="5" required placeholder="250 g de farine&#10;3 œufs&#10;50 cl de lait"></textarea></label>
+        <label class="full">Préparation<textarea id="steps" rows="6" required placeholder="Décrivez les étapes de préparation…"></textarea></label>
+        <label class="full">Notes et astuces<textarea id="notes" rows="4" placeholder="Histoire de la recette, variantes, conseils…"></textarea></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="delete-button" id="deleteRecipe" hidden>Supprimer</button>
+        <span></span>
+        <button type="button" class="secondary-button" id="cancelDialog">Annuler</button>
+        <button type="submit" class="primary-button">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <article id="detailContent"></article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
